@@ -81,7 +81,11 @@ def _probe_obs_filter() -> Tuple[bool, str]:
             "Reinstalling OBS Studio will repair it."
         )
 
-    return True, "OBS Virtual Camera is installed and ready."
+    # Report the name the device actually carries. It is OBS's filter, but
+    # the registration is renameable (see setup/rename_virtual_camera.ps1),
+    # so hardcoding "OBS Virtual Camera" here would go stale the moment
+    # someone does that.
+    return True, f"{_read_device_name()} is installed and ready."
 
 
 def _read_device_name() -> str:
